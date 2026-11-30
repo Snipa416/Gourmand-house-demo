@@ -858,7 +858,7 @@
   <button class="to-top" id="toTop" type="button" aria-label="Back to top"><img src="assets/logo-seal-200.png" width="58" height="58" alt=""></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="drop-config.js?v=20261121-nov28"></script>
+  <script src="drop-config.js?v=20261130-nextdrop"></script>
   <script src="reviews.js?v=20261121"></script>
   <script src="stock-counter.js?v=20261027-2"></script>
   <script>
@@ -888,6 +888,7 @@
     const cart = [];
     const EA = DROP.earlyAccess || {};
     function isClosed() { return !!DROP.closesAt && Date.now() >= new Date(DROP.closesAt).getTime(); }
+    const ND = DROP.nextDrop && DROP.nextDrop.label && DROP.nextDrop.short ? DROP.nextDrop : null;
     const shortLabel = s => s.replace(/^(\w{3})\w*, (\w{3})\w* /, '$1, $2 ').replace(' at ', ' · ');
     function isOpen() { if (isClosed()) return false; return DROP.orderingOpen === true || (DROP.autoOpen === true && !!DROP.opensAt && Date.now() >= new Date(DROP.opensAt).getTime()); }
     function earlyOk() { return !isClosed() && unlocked && EA.open === true; }
@@ -895,18 +896,19 @@
       const open = isOpen() || earlyOk();
       const ready = open && DROP.checkoutVerified === true && hasStock;
       $('statusDot').classList.toggle('closed', !ready);
-      $('statusText').textContent = soldOut ? 'Sold out' : (isClosed() ? 'Closed' : (ready ? (isOpen() ? (DROP.closesLabel ? 'Open until ' + shortLabel(DROP.closesLabel) : 'Open now') : 'Early access open') : (DROP.opensLabel ? 'Opens ' + shortLabel(DROP.opensLabel) : 'Not open yet')));
+      $('statusText').textContent = soldOut ? 'Sold out' : (isClosed() ? (ND ? 'Next drop ' + ND.short : 'Between drops') : (ready ? (isOpen() ? (DROP.closesLabel ? 'Open until ' + shortLabel(DROP.closesLabel) : 'Open now') : 'Early access open') : (DROP.opensLabel ? 'Opens ' + shortLabel(DROP.opensLabel) : 'Not open yet')));
       document.querySelectorAll('.add').forEach(button => {
         const url = urls[button.dataset.id];
         const allowed = cartReady ? ready : (ready && typeof url === 'string' && url.startsWith('https://gourmandhouseco.square.site/'));
         button.disabled = !allowed;
-        button.textContent = allowed ? (cartReady ? ((button.dataset.id === 'three' || button.dataset.id === 'sixpick') ? 'Choose flavours' : 'Add to cart') : 'Order on Square') : (soldOut ? 'Sold out' : (isClosed() ? 'Orders closed' : 'Ordering soon'));
+        button.textContent = allowed ? (cartReady ? ((button.dataset.id === 'three' || button.dataset.id === 'sixpick') ? 'Choose flavours' : 'Add to cart') : 'Order on Square') : (soldOut ? 'Sold out' : (isClosed() ? (ND ? 'Next drop: ' + ND.short.replace(/^\w+, /, '') : 'Next drop soon') : 'Ordering soon'));
         button.onclick = allowed ? (cartReady ? () => addToCart(button.dataset.id) : () => { window.location.href = url; }) : null;
       });
       if (isClosed() && !soldOut) $('announcement').textContent = DROP.closedAfterMessage || 'Orders for this drop are closed';
-      else if (soldOut) $('announcement').textContent = 'This drop is sold out · Join the list for the next one';
+      else if (soldOut) $('announcement').textContent = ND ? 'This drop is sold out · Next drop is ' + ND.label : 'This drop is sold out · Join the list for the next one';
       else if (ready) $('announcement').textContent = DROP.announcement || 'Orders open · Pickup November 28, 3–8 p.m.';
-      $('alertsLabel').textContent = soldOut ? 'Sold out' : 'Drop alerts';
+      $('alertsLabel').textContent = soldOut ? 'Sold out' : (isClosed() && ND ? 'Next drop · ' + ND.label : 'Drop alerts');
+      if (isClosed() && ND && ND.pickupShort) $('statusPickup').textContent = ND.pickupShort;
       $('alertsTitle').textContent = soldOut ? 'Missed this one? Be first for the next.' : ((isOpen() || isClosed()) ? 'Get a heads-up for the next drop' : 'Get a heads-up when orders open');
       $('alertsText').textContent = soldOut ? 'Every drop is limited. Leave your email (and a number for a text) and you’ll hear about the next one before it’s public.' : 'Leave your email (and a number if you’d like a text) and we’ll tell you the moment the next drop is live. Nothing else, we promise.';
       if (window.ghSync) ghSync();
