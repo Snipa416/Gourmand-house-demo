@@ -4,16 +4,16 @@ window.DROP = {
   checkoutVerified: true,
   autoOpen: true,
   dropLabel: 'Drop 01',
-  opensAt: '2026-11-21T09:00:00-05:00',
-  opensLabel: 'Saturday, November 21 at 9:00 a.m.',
-  announcement: 'Orders open until Thursday, Nov 26 at 8 p.m. · Pickup Saturday, Nov 28',
-  closedMessage: 'Orders open Saturday, November 21 at 9:00 a.m. ET',
+  opensAt: '2026-12-06T09:00:00-05:00',
+  opensLabel: 'Sunday, December 6 at 9:00 a.m.',
+  announcement: 'Orders open until Thursday, Dec 10 at 8 p.m. · Pickup Saturday, Dec 12',
+  closedMessage: 'Orders open Sunday, December 6 at 9:00 a.m. ET',
   // Orders close here (the dough needs a night in the fridge). Keep DROP_END in Cloudflare the same.
-  closesAt: '2026-11-26T20:00:00-05:00',
-  closesLabel: 'Thursday, November 26 at 8:00 p.m.',
-  closedAfterMessage: 'This drop is now closed · Next drop is Sunday, December 6 at 9:00 a.m.',
-  // Drops open at 9 a.m. the Sunday before the Saturday pickup and close at 8 p.m. the Thursday before it, every other week (Dec 6 to Dec 10, then Dec 20 to Dec 24...). Update this each drop. Shown on the site once orders close.
-  nextDrop: { label: 'Sunday, December 6 at 9:00 a.m.', short: 'Sun, Dec 6 · 9 a.m.', btn: 'Dec 6 · 9 a.m.', closes: 'Thursday, December 10 at 8:00 p.m.', pickupShort: 'Sat, Dec 12' },
+  closesAt: '2026-12-10T20:00:00-05:00',
+  closesLabel: 'Thursday, December 10 at 8:00 p.m.',
+  closedAfterMessage: 'This drop is now closed · Next drop is Sunday, December 20 at 9:00 a.m.',
+  // Drops open at 9 a.m. the Sunday before the Saturday pickup and close at 8 p.m. the Thursday before it, every other week (Dec 6 to Dec 10, Dec 20 to Dec 24...). This is the drop AFTER the current one; update it each drop. Shown on the site once orders close.
+  nextDrop: { label: 'Sunday, December 20 at 9:00 a.m.', short: 'Sun, Dec 20 · 9 a.m.', btn: 'Dec 20 · 9 a.m.', closes: 'Thursday, December 24 at 8:00 p.m.', pickupShort: 'Sat, Dec 26' },
   email: 'gourmandhouse@gmail.com',
   capacity: 200,
   // Cookies already promised elsewhere (for example other pre-orders). Subtracted from the live count.
@@ -47,8 +47,8 @@ window.DROP = {
     }
   },
   pickup: {
-    date: '2026-11-28',
-    dateLabel: 'Saturday, November 28',
+    date: '2026-12-12',
+    dateLabel: 'Saturday, December 12',
     timeLabel: '3–8 p.m.',
     start: '15:00',
     end: '20:00',
@@ -58,7 +58,7 @@ window.DROP = {
     address: 'Scarborough, ON'
   },
   upcoming: [
-    { date: 'Nov 28', title: 'Cookie drop pickup', place: 'Scarborough', href: '#drop' }
+    { date: 'Dec 12', title: 'Cookie drop pickup', place: 'Scarborough', href: '#drop' }
   ],
   prices: { one: 6, three: 17, six: 32 },
   // A public, sanitized stock endpoint. Never put a Square access token here.
