@@ -858,7 +858,7 @@
   <button class="to-top" id="toTop" type="button" aria-label="Back to top"><img src="assets/logo-seal-200.png" width="58" height="58" alt=""></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="drop-config.js?v=20261130-nextdrop"></script>
+  <script src="drop-config.js?v=20261130-9am"></script>
   <script src="reviews.js?v=20261121"></script>
   <script src="stock-counter.js?v=20261027-2"></script>
   <script>
@@ -892,6 +892,14 @@
     const shortLabel = s => s.replace(/^(\w{3})\w*, (\w{3})\w* /, '$1, $2 ').replace(' at ', ' · ');
     function isOpen() { if (isClosed()) return false; return DROP.orderingOpen === true || (DROP.autoOpen === true && !!DROP.opensAt && Date.now() >= new Date(DROP.opensAt).getTime()); }
     function earlyOk() { return !isClosed() && unlocked && EA.open === true; }
+    /* Cookie buttons while orders are closed or sold out: take people to the drop list so they hear the moment orders open */
+    function goToAlerts() {
+      const box = $('alerts'); if (!box) return;
+      box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      const m = $('alertsMsg');
+      if (m) { m.className = 'msg'; m.textContent = ND ? 'Join the drop list and we’ll alert you the moment orders open (' + ND.label + '), so you don’t miss out.' + (ND.closes ? ' Orders close ' + ND.closes : '') : 'Join the drop list and we’ll alert you the moment the next drop opens, so you don’t miss out.'; }
+      setTimeout(() => { try { $('aEmail').focus({ preventScroll: true }); } catch (e) {} }, 600);
+    }
     function updateOrdering() {
       const open = isOpen() || earlyOk();
       const ready = open && DROP.checkoutVerified === true && hasStock;
@@ -900,9 +908,10 @@
       document.querySelectorAll('.add').forEach(button => {
         const url = urls[button.dataset.id];
         const allowed = cartReady ? ready : (ready && typeof url === 'string' && url.startsWith('https://gourmandhouseco.square.site/'));
-        button.disabled = !allowed;
-        button.textContent = allowed ? (cartReady ? ((button.dataset.id === 'three' || button.dataset.id === 'sixpick') ? 'Choose flavours' : 'Add to cart') : 'Order on Square') : (soldOut ? 'Sold out' : (isClosed() ? (ND ? 'Next drop: ' + ND.short.replace(/^\w+, /, '') : 'Next drop soon') : 'Ordering soon'));
-        button.onclick = allowed ? (cartReady ? () => addToCart(button.dataset.id) : () => { window.location.href = url; }) : null;
+        const toAlerts = !allowed && (soldOut || isClosed());
+        button.disabled = !allowed && !toAlerts;
+        button.textContent = allowed ? (cartReady ? ((button.dataset.id === 'three' || button.dataset.id === 'sixpick') ? 'Choose flavours' : 'Add to cart') : 'Order on Square') : (soldOut ? 'Sold out' : (isClosed() ? (ND ? 'Next drop: ' + (ND.btn || ND.short.replace(/^\w+, /, '')) : 'Next drop soon') : 'Ordering soon'));
+        button.onclick = allowed ? (cartReady ? () => addToCart(button.dataset.id) : () => { window.location.href = url; }) : (toAlerts ? goToAlerts : null);
       });
       if (isClosed() && !soldOut) $('announcement').textContent = DROP.closedAfterMessage || 'Orders for this drop are closed';
       else if (soldOut) $('announcement').textContent = ND ? 'This drop is sold out · Next drop is ' + ND.label : 'This drop is sold out · Join the list for the next one';
