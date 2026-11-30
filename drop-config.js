@@ -11,9 +11,9 @@ window.DROP = {
   // Orders close here (the dough needs a night in the fridge). Keep DROP_END in Cloudflare the same.
   closesAt: '2026-11-26T20:00:00-05:00',
   closesLabel: 'Thursday, November 26 at 8:00 p.m.',
-  closedAfterMessage: 'This drop is now closed · Next drop is Saturday, December 12',
-  // Drops run every other Saturday. Update this each drop (Oct 31, Nov 14, Nov 28, Dec 12...). Shown on the site once orders close.
-  nextDrop: { label: 'Saturday, December 12', short: 'Sat, Dec 12' },
+  closedAfterMessage: 'This drop is now closed · Next drop is Sunday, December 6',
+  // Drops open the Sunday before the Saturday pickup, every other week (Dec 6, Dec 20...). Update this each drop. Shown on the site once orders close.
+  nextDrop: { label: 'Sunday, December 6', short: 'Sun, Dec 6', pickupShort: 'Sat, Dec 12' },
   email: 'gourmandhouse@gmail.com',
   capacity: 200,
   // Cookies already promised elsewhere (for example other pre-orders). Subtracted from the live count.
