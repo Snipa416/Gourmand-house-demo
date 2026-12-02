@@ -489,6 +489,46 @@
     #drop{padding-top:clamp(40px,5vw,64px)}
     .cartbar{width:max-content}
     .cartbar span{white-space:nowrap}
+    /* ---------- Stamp card (loyalty) ---------- */
+    .sc{position:relative;background-color:var(--cream);background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(236,219,189,.6) 22px 44px);border:1px solid var(--sand);border-radius:18px;padding:20px 20px 18px;text-align:left;box-shadow:0 12px 32px rgba(36,20,14,.14);max-width:380px;margin:0 auto}
+    .sc::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(176,100,63,.45);border-radius:13px;pointer-events:none}
+    .sc-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+    .sc-head img{width:40px;height:40px;border-radius:50%;flex:none}
+    .sc-head b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.15;color:var(--espresso)}
+    .sc-head small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+    .sc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .sc-slot{position:relative;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(90,58,44,.28);background:rgba(251,246,236,.8);display:flex;align-items:center;justify-content:center}
+    .sc-num{font-family:var(--serif);font-size:22px;color:rgba(90,58,44,.38)}
+    .sc-slot.last{border:2px solid var(--clay);background:var(--paper)}
+    .sc-slot.last .sc-num{font-family:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--clay-d)}
+    .sc-slot.on{border-color:transparent;background:transparent}
+    .sc-slot.on .sc-num{opacity:0}
+    .sc-ink{position:absolute;left:-7%;top:-7%;width:114%;height:114%;transform:rotate(var(--r,0deg));mix-blend-mode:multiply;pointer-events:none}
+    .sc-slot.new .sc-ink{animation:scStamp .6s cubic-bezier(.2,.8,.25,1.25) .45s both}
+    @keyframes scStamp{0%{opacity:0;transform:translateY(-46px) scale(2.3) rotate(calc(var(--r,0deg) - 20deg))}55%{opacity:1;transform:translateY(0) scale(.86) rotate(var(--r,0deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+    .sc.thump{animation:scThump .32s ease}
+    @keyframes scThump{0%,100%{transform:none}35%{transform:translateY(3px) scale(.985)}}
+    .sc-msg{margin:16px 0 0;font-size:15px;line-height:1.45;color:var(--cocoa);text-align:center}
+    .sc.full .sc-msg{color:var(--clay-d);font-weight:600}
+    .sc-note{color:var(--muted);font-size:14px;line-height:1.45;margin:16px 0 0}
+    .thanks-stamp{margin:2px 0 20px}
+    .thanks-stamp-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--clay-d);margin:0 0 10px}
+    .sc-find{text-align:left;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px}
+    .sc-find h3{font-size:19px;margin:0}
+    .sc-find input{padding:12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;width:100%;min-width:0}
+    .sc-find small{color:var(--muted);font-size:13px;line-height:1.4}
+    .sc-err{color:#9b2c1f;font-size:14px;margin:0}
+    .sc-err:empty{display:none}
+    .sc-find .btn{justify-content:center}
+    .stamps{border-top:1px solid var(--line)}
+    .stamps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+    .stamps .btn{margin-top:26px}
+    .stamps-demo .sc{transform:rotate(-2.5deg)}
+    @media (max-width:900px){.stamps-grid{grid-template-columns:1fr}.stamps-demo .sc{transform:none}}
+    .cart-reward{background:rgba(217,195,165,.28);padding:14px 12px;border-radius:10px;border-bottom:0;margin-top:8px}
+    .cart-reward b::before{content:"🎁 "}
+    .cart-reward select{margin-top:8px;width:100%;padding:10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+    @media (prefers-reduced-motion:reduce){.sc-slot.new .sc-ink,.sc.thump{animation:none}}
   </style>
 </head>
 <body>
@@ -529,6 +569,7 @@
         <a href="#story">Our story</a>
         <a href="#events">Events &amp; pop-ups</a>
         <a href="#alerts" class="js-alerts-link" data-close-menu>Stay tuned</a>
+        <a href="#stamps" data-stamp-card data-close-menu>Stamp card</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="menu-foot">
@@ -768,6 +809,19 @@
       </div>
     </section>
 
+    <section class="section stamps" id="stamps">
+      <div class="wrap stamps-grid">
+        <div>
+          <p class="label">New · Loyalty</p>
+          <h2 class="section-title">The Gourmand <em>stamp card</em></h2>
+          <p class="lede">Every order earns a stamp. Collect six and your next order comes with a free cookie of your choice, on us.</p>
+          <p class="lede">There’s nothing to sign up for. Your card is linked to the email you use at checkout, and orders you’ve already placed count too.</p>
+          <button class="btn" type="button" data-stamp-card>See my stamp card</button>
+        </div>
+        <div class="stamps-demo" id="stampDemo" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="wrap faq-grid">
         <div>
@@ -778,6 +832,7 @@
         <div>
           <details open><summary>How do I pay?</summary><p>You can pay through our website. Add your cookies to the cart, choose a pickup time and check out. Payment is handled securely by Square.</p></details>
           <details><summary>When is my order confirmed?</summary><p>Your order is confirmed as soon as your payment goes through. Square emails you a receipt right away, and we follow up by email with your pickup details.</p></details>
+          <details><summary>How does the stamp card work?</summary><p>Every paid order earns one stamp, whatever its size. Collect 6 stamps and your next website order comes with a free cookie of your choice at no charge. You pick the flavour in your cart. Your card is linked to the email you use at Square checkout, so use the same email each time. Orders you placed before the stamp card launched count too. <a href="#stamps" data-stamp-card>See your stamp card</a>.</p></details>
           <details><summary>Where is pickup?</summary><p>Pickup is <span data-fill="dateLabel">Saturday, December 12</span>, <span data-fill="timeLabel">3–8 p.m.</span>, in <span data-fill="address">Scarborough, ON</span>. The full pickup address is in your Square receipt and your confirmation email once you order. Bring your order confirmation.</p></details>
           <details><summary>What’s the pickup policy?</summary><p>Orders may only be collected at the pickup address in your confirmation email (<span data-fill="address">Scarborough, ON</span>), during the pickup time you selected at checkout. Please bring your order confirmation or the name on the order. A friend may pick up on your behalf if they have your confirmation.</p><p>If you expect to be delayed, please notify us in advance at <a href="mailto:gourmandhouse@gmail.com">gourmandhouse@gmail.com</a> so we can make a note on your order. Orders that are not collected at the selected time, and for which no prior notice has been given, will be cancelled and are not eligible for a refund.</p></details>
           <details id="allergens"><summary>What about allergens?</summary><p>Our cookies contain wheat, milk and eggs. Maple Fudge &amp; Pecan contains pecans, and all three flavours are made in the same kitchen, so any of our cookies may contain tree nuts. If you have an allergy, email us before you order.</p></details>
@@ -837,6 +892,7 @@
       <p class="thanks-kicker" aria-hidden="true">🍪🤎</p>
       <h2 id="thanksTitle">Your order is confirmed!</h2>
       <p class="thanks-sub">Thank you for ordering from Gourmand House! We’ve sent an order confirmation to your email. Please have this email ready to show us when picking up your cookies.</p>
+      <div class="thanks-stamp" id="thanksStamp" hidden></div>
       <div class="thanks-num" id="thanksNum" hidden><span>Order number</span><b id="thanksNumV"></b></div>
       <div class="thanks-sum" id="thanksSum" hidden></div>
       <p class="thanks-pick" id="thanksPick" hidden></p>
@@ -855,12 +911,20 @@
       <div class="thanks-actions"><a class="btn ghost" href="https://www.instagram.com/gourmandhouseco/" target="_blank" rel="noopener">Follow us on Instagram</a><button class="btn" type="button" id="alertModalDone">Done</button></div>
     </div>
   </div>
+  <div class="thanks-modal" id="stampModal" role="dialog" aria-modal="true" aria-labelledby="stampModalTitle" hidden>
+    <div class="thanks-card">
+      <h2 id="stampModalTitle">Your stamp card</h2>
+      <div id="stampBody" style="margin-top:16px"></div>
+      <div class="thanks-actions" style="margin-top:20px"><button class="btn" type="button" id="stampDone">Done</button></div>
+    </div>
+  </div>
   <button class="to-top" id="toTop" type="button" aria-label="Back to top"><img src="assets/logo-seal-200.png" width="58" height="58" alt=""></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="drop-config.js?v=20261130-dec12"></script>
   <script src="reviews.js?v=20261121"></script>
   <script src="stock-counter.js?v=20261027-2"></script>
+  <script src="stamp-card.js?v=20261202"></script>
   <script>
     const DROP = window.DROP || {};
     const SHOP = { email: DROP.email || 'gourmandhouse@gmail.com' };
@@ -1066,13 +1130,31 @@
         const price = document.createElement('div'); price.className = 'lp'; price.textContent = money(PRICE[l.id]() * l.qty);
         row.append(left, price); box.appendChild(row);
       });
+      const stamp = window.GHStamp && GHStamp.state;
+      if (cart.length && stamp && stamp.rewardsReady > 0) {
+        const row = document.createElement('div'); row.className = 'cart-line cart-reward';
+        const left = document.createElement('div');
+        const b = document.createElement('b'); b.textContent = 'Free cookie · stamp card reward'; left.appendChild(b);
+        const sel = document.createElement('select'); sel.id = 'rewardPick'; sel.setAttribute('aria-label', 'Choose your free cookie');
+        [['', 'Choose your free cookie'], ['chocolate', NAMES.chocolate], ['maple', NAMES.maple], ['butter', NAMES.butter], ['later', 'Save it for a later order']].forEach(([v, t]) => {
+          const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o);
+        });
+        sel.value = rewardChoice;
+        sel.onchange = () => { rewardChoice = sel.value; try { sessionStorage.setItem('gh-reward', rewardChoice); } catch (e) {} $('cartMsg').textContent = ''; };
+        left.appendChild(sel);
+        const price = document.createElement('div'); price.className = 'lp'; price.textContent = '$0.00';
+        row.append(left, price); box.appendChild(row);
+      }
       $('cartGo').disabled = !cart.length;
       if (window.ghSync) ghSync();
     }
-    function saveOrderSummary() {
+    let rewardChoice = '';
+    try { rewardChoice = sessionStorage.getItem('gh-reward') || ''; } catch (e) {}
+    if (window.GHStamp) GHStamp.onChange(() => renderCart());
+    function saveOrderSummary(orderId) {
       try {
         const sel = $('pickSlot'), slot = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '';
-        localStorage.setItem('gh-last-order', JSON.stringify({ t: Date.now(), total: cartSub(), slot: slot, lines: cart.map(l => ({ id: l.id, qty: l.qty, flavours: l.flavours || null })) }));
+        localStorage.setItem('gh-last-order', JSON.stringify({ t: Date.now(), orderId: orderId || null, total: cartSub(), slot: slot, lines: cart.map(l => ({ id: l.id, qty: l.qty, flavours: l.flavours || null })) }));
       } catch (e) {}
     }
     function tooMany(extra) {
@@ -1144,11 +1226,15 @@
       if (!cart.length) return;
       const slotSel = $('pickSlot');
       if (!slotSel.value) { msg.textContent = 'Please choose a pickup time.'; slotSel.focus(); return; }
+      const st = window.GHStamp && GHStamp.state, hasReward = !!(st && st.rewardsReady > 0);
+      if (hasReward && !rewardChoice) { msg.textContent = 'Choose your free cookie, or pick “Save it for a later order”.'; const rp = $('rewardPick'); if (rp) rp.focus(); return; }
+      const reward = hasReward && NAMES[rewardChoice] && COOKIES[rewardChoice] === 1 ? rewardChoice : undefined;
+      const cardKey = window.GHStamp ? GHStamp.token() : '';
       btn.disabled = true; btn.textContent = 'Opening Square…';
       try {
-        const res = await fetch(CART_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pickupSlot: slotSel.value, items: cart.map(l => ({ id: l.id, qty: l.qty, ...(l.flavours ? { flavours: l.flavours } : {}) })) }) });
+        const res = await fetch(CART_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pickupSlot: slotSel.value, ...(cardKey ? { card: cardKey } : {}), ...(reward ? { reward } : {}), items: cart.map(l => ({ id: l.id, qty: l.qty, ...(l.flavours ? { flavours: l.flavours } : {}) })) }) });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.url && /^https:\/\//.test(data.url)) { saveOrderSummary(); window.location.href = data.url; return; }
+        if (res.ok && data.url && /^https:\/\//.test(data.url)) { saveOrderSummary(data.orderId); try { sessionStorage.removeItem('gh-reward'); } catch (e) {} window.location.href = data.url; return; }
         msg.textContent = data.error || 'Checkout is unavailable right now. Please try again in a moment.';
       } catch (e) {
         msg.textContent = 'Couldn’t reach checkout. Check your connection and try again.';
@@ -1443,6 +1529,18 @@
     modal.addEventListener('click', function (e) { if (e.target === modal) closeThanks(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeThanks(); });
     modal.hidden = false; document.body.classList.add('locked'); byId('thanksDone').focus({ preventScroll: true });
+    /* Stamp card: stamp this order and show the card with the new stamp landing */
+    var claimId = oid || (info && info.orderId);
+    if (claimId && window.GHStamp) {
+      GHStamp.claim(claimId).then(function (s) {
+        if (!s) return;
+        var box = byId('thanksStamp'); box.textContent = '';
+        var h = document.createElement('p'); h.className = 'thanks-stamp-h'; h.textContent = '+1 stamp on your card'; box.appendChild(h);
+        var c = document.createElement('div'); box.appendChild(c);
+        box.hidden = false;
+        GHStamp.render(c, s, { fresh: true });
+      });
+    }
   }
 
   /* ---------- Back to top (logo button) ---------- */
