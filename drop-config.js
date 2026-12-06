@@ -17,7 +17,8 @@ window.DROP = {
   email: 'gourmandhouse@gmail.com',
   capacity: 200,
   // Cookies already promised elsewhere (for example other pre-orders). Subtracted from the live count.
-  reserved: 0,
+  // Dec 12 drop: 12 held for 2 influencer boxes (6 each, 2 of every flavour).
+  reserved: 12,
   // Early access: share site?early=CODE with your list. Set code and open:true to let that link order first.
   earlyAccess: { code: '', open: false, opensAt: '', opensLabel: '' },
   forms: {
