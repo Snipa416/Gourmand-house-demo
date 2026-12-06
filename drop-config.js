@@ -54,8 +54,8 @@ window.DROP = {
     end: '20:00',
     timeZone: 'America/Toronto',
     venue: '',
-    // Public area only. The full street address goes out in the Square receipt and confirmation email (Worker + Gmail), never in this file.
-    address: 'Scarborough, ON'
+    // Pickup-only address (no walk-in sales). Shown quietly on the site and in the cart; kept out of the link preview text.
+    address: '7 Jeremiah Lane, Scarborough, ON'
   },
   upcoming: [
     { date: 'Dec 12', title: 'Cookie drop pickup', place: 'Scarborough', href: '#drop' }
