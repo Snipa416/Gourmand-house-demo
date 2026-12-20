@@ -4,20 +4,20 @@ window.DROP = {
   checkoutVerified: true,
   autoOpen: true,
   dropLabel: 'Drop 01',
-  opensAt: '2026-12-06T09:00:00-05:00',
-  opensLabel: 'Sunday, December 6 at 9:00 a.m.',
-  announcement: 'Orders open until Thursday, Dec 10 at 8 p.m. · Pickup Saturday, Dec 12',
-  closedMessage: 'Orders open Sunday, December 6 at 9:00 a.m. ET',
+  opensAt: '2026-12-20T09:00:00-05:00',
+  opensLabel: 'Sunday, December 20 at 9:00 a.m.',
+  announcement: 'Orders open until Thursday, Dec 24 at 8 p.m. · Pickup Saturday, Dec 26',
+  closedMessage: 'Orders open Sunday, December 20 at 9:00 a.m. ET',
   // Orders close here (the dough needs a night in the fridge). Keep DROP_END in Cloudflare the same.
-  closesAt: '2026-12-10T20:00:00-05:00',
-  closesLabel: 'Thursday, December 10 at 8:00 p.m.',
-  closedAfterMessage: 'This drop is now closed · Next drop is Sunday, December 20 at 9:00 a.m.',
-  // Drops open at 9 a.m. the Sunday before the Saturday pickup and close at 8 p.m. the Thursday before it, every other week (Dec 6 to Dec 10, Dec 20 to Dec 24...). This is the drop AFTER the current one; update it each drop. Shown on the site once orders close.
-  nextDrop: { label: 'Sunday, December 20 at 9:00 a.m.', short: 'Sun, Dec 20 · 9 a.m.', btn: 'Dec 20 · 9 a.m.', closes: 'Thursday, December 24 at 8:00 p.m.', pickupShort: 'Sat, Dec 26' },
+  closesAt: '2026-12-24T20:00:00-05:00',
+  closesLabel: 'Thursday, December 24 at 8:00 p.m.',
+  closedAfterMessage: 'This drop is now closed · Next drop is Sunday, January 3 at 9:00 a.m.',
+  // Drops open at 9 a.m. the Sunday before the Saturday pickup and close at 8 p.m. the Thursday before it, every other week (Dec 20 to Dec 24, Jan 3 to Jan 7...). This is the drop AFTER the current one; update it each drop. Shown on the site once orders close.
+  nextDrop: { label: 'Sunday, January 3 at 9:00 a.m.', short: 'Sun, Jan 3 · 9 a.m.', btn: 'Jan 3 · 9 a.m.', closes: 'Thursday, January 7 at 8:00 p.m.', pickupShort: 'Sat, Jan 9' },
   email: 'gourmandhouse@gmail.com',
   capacity: 200,
   // Cookies already promised elsewhere (for example other pre-orders). Subtracted from the live count.
-  // Dec 12 drop: 12 held for 2 influencer boxes (6 each, 2 of every flavour).
+  // Dec 26 drop: still holding 12, same as the Dec 12 drop (2 boxes of 6, 2 of every flavour).
   reserved: 12,
   // Early access: share site?early=CODE with your list. Set code and open:true to let that link order first.
   earlyAccess: { code: '', open: false, opensAt: '', opensLabel: '' },
@@ -48,8 +48,8 @@ window.DROP = {
     }
   },
   pickup: {
-    date: '2026-12-12',
-    dateLabel: 'Saturday, December 12',
+    date: '2026-12-26',
+    dateLabel: 'Saturday, December 26',
     timeLabel: '3–8 p.m.',
     start: '15:00',
     end: '20:00',
@@ -59,7 +59,7 @@ window.DROP = {
     address: '7 Jeremiah Lane, Scarborough, ON'
   },
   upcoming: [
-    { date: 'Dec 12', title: 'Cookie drop pickup', place: 'Scarborough', href: '#drop' }
+    { date: 'Dec 26', title: 'Cookie drop pickup', place: 'Scarborough', href: '#drop' }
   ],
   prices: { one: 6, three: 17, six: 32 },
   // A public, sanitized stock endpoint. Never put a Square access token here.
